@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="نظام إدارة وتوضيب ورشة عالم الجيرات - يعمل بدون اتصال بالإنترنت offline" />
+    <link rel="manifest" href="./manifest.json" />
+    <title>ورشة عالم الجيرات - نظام إدارة وتوضيب الجيرات</title>
+  </head>
+  <body class="bg-slate-900 text-slate-100 antialiased font-sans dir-rtl">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => {
+              reg.update().catch(() => {});
+              console.log('Service Worker registered for offline functionality:', reg.scope);
+            })
+            .catch(err => console.warn('Service Worker registration failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
+

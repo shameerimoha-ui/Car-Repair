@@ -1,0 +1,13 @@
+{
+  "short_name": "ورشة الجيرات",
+  "name": "نظام إدارة وتوضيب ورشة الجيرات",
+  "icons": [],
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar"
+}
